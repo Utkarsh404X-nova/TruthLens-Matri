@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis Result | TruthLens Matrix</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">TL</span><span>TRUTHLENS <b>MATRIX</b></span></a>
+    <span class="top-label"><i></i> ANALYSIS COMPLETE</span>
+  </header>
+  <main class="shell result-shell">
+    <div class="eyebrow"><span></span> SCREENING SUMMARY</div>
+    <h1 class="result-title">Your result is <span>ready.</span></h1>
+    <section class="result-card">
+      <div class="result-top">
+        <div><p class="mini-label">FILE ANALYSED</p><h2>{{ result.filename }}</h2><p class="file-meta">{{ result.file_type }} FILE · {{ result.timestamp }}</p></div>
+        <div class="file-symbol">▤</div>
+      </div>
+      <div class="status-box {{ result.badge }}">
+        <div class="status-icon">{% if result.badge == 'warning' %}!{% else %}✓{% endif %}</div>
+        <div><span class="mini-label">DEMONSTRATION STATUS</span><h3>{{ result.status }}</h3><p>{{ result.explanation }}</p></div>
+      </div>
+      <div class="score-row">
+        <div><span class="mini-label">DEMO SCREENING SCORE</span><div class="score"><strong>{{ result.score }}</strong><span>/100</span></div></div>
+        <div class="score-note"><b>{{ result.confidence }}</b><p>This is not a scientifically validated probability that the content is real or fake.</p></div>
+      </div>
+      <div class="hash-box"><span>SHA-256 FINGERPRINT</span><code>{{ result.hash }}</code></div>
+      <div class="disclaimer">IMPORTANT: A file that does not match a known suspicious sample is not automatically authentic. This prototype currently demonstrates exact-file fingerprint matching, not general AI-image or document detection.</div>
+      <div class="actions">
+        <form action="/download" method="POST">
+          <input type="hidden" name="content" value="TRUTHLENS MATRIX - DEMONSTRATION RESULT&#10;File: {{ result.filename }}&#10;Type: {{ result.file_type }}&#10;Status: {{ result.status }}&#10;Demo screening score: {{ result.score }}/100&#10;Confidence: {{ result.confidence }}&#10;SHA-256: {{ result.hash }}&#10;Explanation: {{ result.explanation }}&#10;IMPORTANT: This is a demonstration based on exact-file fingerprint matching, not proof of authenticity.">
+          <button class="primary-btn" type="submit">DOWNLOAD RESULT <span>↓</span></button>
+        </form>
+        <a class="secondary-btn" href="/">TEST ANOTHER FILE ↗</a>
+      </div>
+    </section>
+    <footer><span>TRUTHLENS MATRIX</span><span>VERIFY BEFORE YOU TRUST.</span></footer>
+  </main>
+</body>
+</html>

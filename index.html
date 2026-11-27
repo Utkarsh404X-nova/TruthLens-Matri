@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TruthLens Matrix | Verify Before You Trust</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">TL</span><span>TRUTHLENS <b>MATRIX</b></span></a>
+    <span class="top-label"><i></i> DIGITAL TRUST INTERFACE</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> DIGITAL AUTHENTICITY SCREENING</div>
+      <h1>Seeing is no longer<br><span>believing.</span></h1>
+      <p class="subtitle">A simple demonstration of file verification through digital fingerprints and logical analysis.</p>
+    </section>
+
+    <section class="upload-card">
+      <div class="card-heading">
+        <div><p class="mini-label">START ANALYSIS</p><h2>Submit your content</h2></div>
+        <div class="shield">✦</div>
+      </div>
+      {% if error %}<div class="error">{{ error }}</div>{% endif %}
+      <form action="/analyze" method="POST" enctype="multipart/form-data" id="uploadForm">
+        <label class="dropzone" for="fileInput" id="dropzone">
+          <div class="upload-icon">↑</div>
+          <strong>Drop your file here</strong>
+          <span>or <u>browse files</u> from your device</span>
+          <small>PDF · PNG · JPG · JPEG · WEBP &nbsp; | &nbsp; MAX 15 MB</small>
+          <input type="file" id="fileInput" name="file" accept=".pdf,.png,.jpg,.jpeg,.webp" required>
+        </label>
+        <div class="selected-file" id="selectedFile">No file selected</div>
+        <button class="primary-btn" type="submit" id="analyzeBtn">ANALYSE FILE <span>↗</span></button>
+      </form>
+      <p class="privacy-note">⌑ Files are processed for this demonstration and are not saved in an analysis history.</p>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="info-tile"><span>01 / UPLOAD</span><b>Choose a file</b><p>Select an image or PDF for screening.</p></div>
+      <div class="info-tile"><span>02 / ANALYSE</span><b>Check its fingerprint</b><p>Compare its digital hash with known demo samples.</p></div>
+      <div class="info-tile"><span>03 / REVIEW</span><b>Understand the result</b><p>See the match status and its limitations.</p></div>
+    </section>
+    <footer><span>TRUTHLENS MATRIX</span><span>ALGORITHMS THINK. MATHEMATICS VERIFIES.</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
